@@ -28,11 +28,13 @@ final class ScenePreview {
     }
 
     /**
-     * `photo`: from image() (null: the classic colours, `classic` drawn instead); `clockTop`: the clock's place in the
-     * 1920×1080 space; `dark`: the surface around it is dark (the classic preview follows it).
+     * `photo`: from image() (null: the classic colours, `classic` drawn instead); `scene`: the photo's scene, for the
+     * clock's place and the front drawn over it (null: the classic place); `dark`: the surface around it is dark (the
+     * classic preview follows it).
      */
-    static void draw(Context c, Canvas canvas, RectF box, Bitmap photo, Bitmap classic, int clockTop, int weight, boolean dark, String time) {
+    static void draw(Context c, Canvas canvas, RectF box, Bitmap photo, Bitmap classic, Scenes.Scene scene, int weight, boolean dark, String time) {
         float u = box.width() / 1920f, r = 22 * u * 3;
+        int clockTop = scene == null ? 112 : scene.clockTop;
         canvas.save();
         CLIP.reset();
         CLIP.addRoundRect(box, r, r, Path.Direction.CW);
@@ -59,6 +61,11 @@ final class ScenePreview {
             TIME.setTextAlign(Paint.Align.CENTER);
             TIME.setShadowLayer(18 * u, 0, 4 * u, 0x40000000);
             canvas.drawText(time, box.left + 960 * u, box.top + (clockTop + 259) * u, TIME);
+            Bitmap front = Scenes.peekFront(scene);
+            if (front != null) {
+                PART.set(box.left + scene.fx * u, box.top + scene.fy * u, box.left + (scene.fx + scene.fw) * u, box.top + (scene.fy + scene.fh) * u);
+                canvas.drawBitmap(front, null, PART, IMAGE);
+            }
             DATE.setColor(Ui.alpha(ink, 0.9f));
             piece(canvas, box, u, 840, clockTop - 34, 1080, clockTop - 14, 8, Ui.alpha(ink, 0.7f));
         } else {
@@ -76,6 +83,46 @@ final class ScenePreview {
         canvas.drawRoundRect(box, r, r, FILL);
         FILL.setStyle(Paint.Style.FILL);
     }
+
+    private static final Bitmap CLEAR = Bitmap.createBitmap(1, 1, Bitmap.Config.ALPHA_8);
+
+    /**
+     * The slideshow's card: every photo as a slanted slice side by side (those already decoded by Scenes' cache), with
+     * the clock and shapes over them as in draw(). Shows that the photo changes, rather than one day's photo.
+     */
+    static void slideshow(Context c, Canvas canvas, RectF box, int weight, boolean dark, String time) {
+        float u = box.width() / 1920f, r = 22 * u * 3, n = Scenes.ALL.length, slant = 120 * u, step = box.width() / n;
+        canvas.save();
+        CLIP.reset();
+        CLIP.addRoundRect(box, r, r, Path.Direction.CW);
+        canvas.clipPath(CLIP);
+        FILL.setColor(0xFF1C1C1E);
+        canvas.drawRect(box, FILL);
+        for (int i = 0; i < n; i++) {
+            Bitmap thumb = Scenes.peekThumb(Scenes.ALL[i]);
+            if (thumb == null) continue;
+            float l = box.left + i * step, rr = l + step;
+            SLICE.reset();
+            SLICE.moveTo(i == 0 ? box.left - slant : l + slant / 2, box.top);
+            SLICE.lineTo(i == n - 1 ? box.right + slant : rr + slant / 2, box.top);
+            SLICE.lineTo(i == n - 1 ? box.right + slant : rr - slant / 2, box.bottom);
+            SLICE.lineTo(i == 0 ? box.left - slant : l - slant / 2, box.bottom);
+            SLICE.close();
+            canvas.save();
+            canvas.clipPath(SLICE);
+            canvas.drawBitmap(thumb, null, box, IMAGE);
+            canvas.restore();
+            if (i > 0) {   // a thin dark seam between two photos
+                FILL.setColor(0x66000000);
+                FILL.setStrokeWidth(Math.max(1, 4 * u));
+                canvas.drawLine(l + slant / 2, box.top, l - slant / 2, box.bottom, FILL);
+            }
+        }
+        canvas.restore();
+        draw(c, canvas, box, CLEAR, null, null, weight, dark, time);   // the clock and shapes, over a clear "photo"
+    }
+
+    private static final Path SLICE = new Path();
 
     private static void piece(Canvas c, RectF box, float u, float l, float t, float r, float b, float radius, int color) {
         PART.set(box.left + l * u, box.top + t * u, box.left + r * u, box.top + b * u);

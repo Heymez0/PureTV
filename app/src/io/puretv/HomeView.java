@@ -3330,7 +3330,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
 
     /**
      * The landscape clock: the date small above, the time large in the middle, its digits glass (the photo, blurred and
-     * lifted, read through them), and on two photos the rocks drawn over it. The weather moves to the pill at the top
+     * lifted, read through them), and on four photos the rocks, castle or peak drawn over its lower part. The weather moves to the pill at the top
      * left; when that pill has the focus, the next hours open under it.
      */
     private void drawSceneClock(Canvas c) {

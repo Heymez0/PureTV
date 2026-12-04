@@ -73,17 +73,18 @@ var Prefs = (function () {
 
 /**
  * The landscape photos behind the clock (as Android's Scenes): Wikimedia Commons featured pictures under CC BY-SA,
- * credited on screen and in the notices. Two have a "front", the rocks cut out of the photo, laid over the clock.
+ * credited on screen and in the notices. Four have a "front", the rocks, castle or peak cut out of the photo along its
+ * outline and laid over the clock, so about a third of the digits sits behind it.
  * clockTop: where the 300 px clock's box starts in the 1920×1080 stage; night: chosen after sunset in Automatic.
  */
 var Scenes = (function () {
   'use strict';
   var ALL = [
-    {id: 'clouds', author: 'Dmytro Balkhovitin', licence: 'CC BY-SA 4.0', clockTop: 190, night: false, front: [360, 283, 1200, 190]},
-    {id: 'castle', author: 'Diliff', licence: 'CC BY-SA 3.0', clockTop: 112, night: false},
-    {id: 'peaks', author: 'Carlos Perez Couto', licence: 'CC BY-SA 3.0', clockTop: 112, night: false},
-    {id: 'milkyway', author: 'EduardoMSNeves', licence: 'CC BY-SA 4.0', clockTop: 280, night: true, front: [360, 459, 1200, 104]},
-    {id: 'lighthouse', author: 'Antoine Lamielle', licence: 'CC BY-SA 4.0', clockTop: 112, night: true}
+    {id: 'clouds', author: 'Dmytro Balkhovitin', licence: 'CC BY-SA 4.0', clockTop: 236, night: false, front: [645, 426, 278, 79]},
+    {id: 'castle', author: 'Diliff', licence: 'CC BY-SA 3.0', clockTop: 146, night: false, front: [916, 322, 245, 93]},
+    {id: 'peaks', author: 'Carlos Perez Couto', licence: 'CC BY-SA 3.0', clockTop: 211, night: false, front: [1130, 385, 138, 95]},
+    {id: 'milkyway', author: 'EduardoMSNeves', licence: 'CC BY-SA 4.0', clockTop: 300, night: true, front: [421, 449, 386, 120]},
+    {id: 'lighthouse', author: 'Antoine Lamielle', licence: 'CC BY-SA 4.0', clockTop: 150, night: true}
   ];
   function byId(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
   return {
@@ -105,7 +106,7 @@ var Scenes = (function () {
     /** Each name literally, so tools/translate.py finds it. */
     label: function (choice) {
       switch (choice) {
-        case 'auto': return tr('Automatic');
+        case 'auto': return tr('Slideshow');
         case 'classic': return tr('Classic colours');
         case 'clouds': return tr('Sea of clouds');
         case 'castle': return tr('Eilean Donan Castle');

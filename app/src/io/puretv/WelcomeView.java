@@ -106,10 +106,10 @@ final class WelcomeView extends View {
     private StaticLayout heroLines,bodyLines,statusLines;
     private final StaticLayout[] layoutLines=new StaticLayout[3];
     /** The background step's two previews: today's landscape and the classic colours, decoded when the step opens. */
-    private android.graphics.Bitmap lookPhoto,lookClassic;private int lookTop=112;
+    private android.graphics.Bitmap lookPhoto,lookClassic;private Scenes.Scene lookScene;
     private void prepareLook(){
         long now=System.currentTimeMillis();boolean night=HomeData.get(getContext()).isNight(now);
-        Scenes.Scene s=Scenes.pick(Scenes.AUTO,night,now);lookPhoto=s==null?null:Scenes.cachedThumb(getContext(),s);lookTop=s==null?112:s.clockTop;
+        Scenes.Scene s=Scenes.pick(Scenes.AUTO,night,now);lookPhoto=s==null?null:Scenes.cachedThumb(getContext(),s);lookScene=s;
         lookClassic=Ambient.get(night||"dark".equals(Prefs.theme()),Ambient.phase(now));
     }private final RectF mini=new RectF(),part=new RectF();private TextPaint miniClock;
     private Content data;private int focus,width,height;private float k=1;private boolean armed,running;
@@ -207,7 +207,7 @@ final class WelcomeView extends View {
         if(data.step==WelcomeFlow.LAYOUT){drawPreview(c,Math.max(0,Math.min(2,focus)));drawLines(c,layoutLines[Math.max(0,Math.min(2,focus))],1416*k,396*k);}
         else if(data.step==WelcomeFlow.LOOK){
             int f=Math.max(0,Math.min(1,focus));mini.set(936*k,388*k,1384*k,640*k);
-            ScenePreview.draw(getContext(),c,mini,f==0?lookPhoto:null,lookClassic,lookTop,Prefs.clockWeight(),surface.dark,Ui.clock(System.currentTimeMillis()));
+            ScenePreview.draw(getContext(),c,mini,f==0?lookPhoto:null,lookClassic,f==0?lookScene:null,Prefs.clockWeight(),surface.dark,Ui.clock(System.currentTimeMillis()));
             drawLines(c,layoutLines[f],1416*k,396*k);
         }
         else drawLines(c,statusLines,936*k,550*k);

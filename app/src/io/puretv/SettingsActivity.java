@@ -31,11 +31,11 @@ public class SettingsActivity extends Activity {
     private int screensaverRow;
     private String freeStatus="";
     /** What the background and clock-weight previews show, prepared when a value changes (never while drawing). */
-    private android.graphics.Bitmap previewPhoto,previewClassic,classicArt;private int previewTop=112;
+    private android.graphics.Bitmap previewPhoto,previewClassic,classicArt;private Scenes.Scene previewScene;
     private void preparePreview(){
         long now=System.currentTimeMillis();boolean night=HomeData.get(this).isNight(now);
         Scenes.Scene s=Scenes.pick(Prefs.scene(),night,now);
-        previewPhoto=s==null?null:Scenes.cachedThumb(this,s);previewTop=s==null?112:s.clockTop;
+        previewPhoto=s==null?null:Scenes.cachedThumb(this,s);previewScene=s;
         classicArt=Ambient.get(night||"dark".equals(Prefs.theme()),Ambient.phase(now));
         previewClassic=s==null?classicArt:null;
     }
@@ -99,14 +99,18 @@ public class SettingsActivity extends Activity {
         values.add(()->{r.choices=answers.get();r.current=Math.max(0,current.getAsInt());});
         return r;
     }
-    /** Automatic, each photo and Classic colours, each with a small picture of the home screen it gives. */
+    /** Slideshow (all the photos in turn), each photo and Classic colours, each with a small picture of the home screen it gives. */
     private SettingsPage.Choice[] sceneChoices(){
         String[] all=Scenes.choices();SettingsPage.Choice[] out=new SettingsPage.Choice[all.length];
         long now=System.currentTimeMillis();boolean night=HomeData.get(this).isNight(now);
         for(int i=0;i<all.length;i++){
             final Scenes.Scene s=Scenes.pick(all[i],night,now);
+            if(Scenes.AUTO.equals(all[i])){   // the slideshow's card shows every photo, as slices, not just today's
+                out[i]=new SettingsPage.Choice(Scenes.label(all[i]),"",(c,box,dark)->ScenePreview.slideshow(this,c,box,Prefs.clockWeight(),dark,Ui.clock(System.currentTimeMillis())));
+                continue;
+            }
             out[i]=new SettingsPage.Choice(Scenes.label(all[i]),s==null?"":s.author,(c,box,dark)->ScenePreview.draw(this,c,box,
-                s==null?null:Scenes.peekThumb(s),s==null?classicArt:null,s==null?112:s.clockTop,Prefs.clockWeight(),dark,Ui.clock(System.currentTimeMillis())));
+                s==null?null:Scenes.peekThumb(s),s==null?classicArt:null,s,Prefs.clockWeight(),dark,Ui.clock(System.currentTimeMillis())));
         }
         return out;
     }
@@ -115,7 +119,7 @@ public class SettingsActivity extends Activity {
         SettingsPage.Choice[] out=new SettingsPage.Choice[Scenes.WEIGHTS.length];
         for(int i=0;i<out.length;i++){
             final int weight=Scenes.WEIGHTS[i];
-            out[i]=new SettingsPage.Choice(weightName(weight),"",(c,box,dark)->ScenePreview.draw(this,c,box,previewPhoto,previewClassic,previewTop,
+            out[i]=new SettingsPage.Choice(weightName(weight),"",(c,box,dark)->ScenePreview.draw(this,c,box,previewPhoto,previewClassic,previewScene,
                 weight,dark,Ui.clock(System.currentTimeMillis())));
         }
         return out;
@@ -144,7 +148,7 @@ public class SettingsActivity extends Activity {
                     r->r.value=tr(HomeContentModes.label(Prefs.homeContentMode()))).icon("layout").group(tr("Layout"));
                 SettingsPage.Row photo=add(rows,choice("Background photo",this::sceneChoices,()->java.util.Arrays.asList(Scenes.choices()).indexOf(Prefs.scene()),
                         i->{Prefs.setScene(Scenes.choices()[i]);preparePreview();}),null,
-                    r->{r.value=Scenes.label(Prefs.scene());clockOnly(r,tr("A landscape behind the clock when the home screen has nothing to watch. Automatic shows a new photo every day and a night photo after sunset. OK changes it."));preparePreview();});
+                    r->{r.value=Scenes.label(Prefs.scene());clockOnly(r,tr("A landscape behind the clock when the home screen has nothing to watch. Slideshow shows a new photo every day and a night photo after sunset. OK changes it."));preparePreview();});
                 photo.icon("photo").group(tr("Clock screen"));
                 add(rows,choice("Clock weight",this::weightChoices,()->{int[] all=Scenes.WEIGHTS;for(int j=0;j<all.length;j++)if(all[j]==Prefs.clockWeight())return j;return 0;},
                         i->Prefs.setClockWeight(Scenes.WEIGHTS[i])),null,

@@ -820,7 +820,7 @@
       case 0: return [
         // Everything the home screen shows in one place: the clock screen's look and the weather first.
         {label: tr('Background photo'), value: Scenes.label(Prefs.scene()), preview: true,
-          hint: tr('A landscape behind the clock when the home screen has nothing to watch. Automatic shows a new photo every day and a night photo after sunset. OK changes it.'),
+          hint: tr('A landscape behind the clock when the home screen has nothing to watch. Slideshow shows a new photo every day and a night photo after sunset. OK changes it.'),
           step: function (d) { cycle('scene', Scenes.choices(), Prefs.scene(), d); renderScene(); }},
         {label: tr('Clock weight'), value: Scenes.weightName(Prefs.clockWeight()), preview: true,
           hint: tr('How bold the large clock is on a background photo. OK changes it.'),
@@ -943,6 +943,12 @@
     if (onPhoto) {
       part(840, s.clockTop - 34, 1080, s.clockTop - 14, 8, 'rgba(255,255,255,0.7)');
       t.style.top = (s.clockTop * u) + 'px';
+      if (s.front) {   // the clock behind the rocks, castle or peak, as on the home screen
+        var f = el('img', 'pf', box);
+        f.src = 'scenes/' + s.id + '-front.webp';
+        f.style.left = s.front[0] * u + 'px'; f.style.top = s.front[1] * u + 'px';
+        f.style.width = s.front[2] * u + 'px'; f.style.height = s.front[3] * u + 'px';
+      }
     } else {
       part(84, 292, 430, 316, 6, 'rgba(' + ink + ',0.34)');
       t.style.left = 76 * u + 'px'; t.style.width = 'auto'; t.style.top = (536 - 236 * 0.97) * u + 'px';

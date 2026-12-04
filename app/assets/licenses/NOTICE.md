@@ -30,8 +30,8 @@ https://github.com/danielthejoker18/FreeMyTvWebOS
 ## Background photos
 
 The landscapes behind the home screen's clock (app/assets/scenes) are Wikimedia Commons featured pictures.
-Each was cropped to 16:9, resized to 1920×1080 and saved as WebP; the clouds and Milky Way photos also have a
-cut-out of their foreground (the *-front.webp files) drawn over the clock. These adapted images are shared under
+Each was cropped to 16:9, resized to 1920×1080 and saved as WebP; the clouds, castle, peaks and Milky Way photos
+also have a cut-out of their foreground (the *-front.webp files) drawn over the clock. These adapted images are shared under
 the same licence as their originals, and the home screen shows each photographer and licence beside the photo.
 The LG and Samsung apps also carry a small, blurred and lightened copy of each photo (web/scenes/*-glow.webp)
 that fills the clock's digits; it is shared under the same licence.

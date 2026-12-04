@@ -8,8 +8,9 @@ import java.io.InputStream;
 
 /**
  * Landscape photos behind the home screen's clock (Settings → Appearance → Background photo). Five bundled photos,
- * Wikimedia Commons featured pictures under CC BY-SA, credited on screen and in the notices. Two have a "front": the
- * rocks cut out of the photo, drawn over the clock so it sits behind them.
+ * Wikimedia Commons featured pictures under CC BY-SA, credited on screen and in the notices. Four have a "front": the
+ * rocks, the castle or the peak cut out of the photo along its outline, drawn over the clock so the lower part of the
+ * digits sits behind them. Each clock is placed so that part is about a third of the digits' height.
  * Everything here is decoded on a background thread; drawing only uses the prepared bitmaps.
  */
 final class Scenes {
@@ -45,11 +46,11 @@ final class Scenes {
     }
 
     static final Scene[] ALL = {
-        new Scene("clouds", "Sea of clouds", "Dmytro Balkhovitin", "CC BY-SA 4.0", 190, false, 360, 283, 1200, 190),
-        new Scene("castle", "Eilean Donan Castle", "Diliff", "CC BY-SA 3.0", 112, false, 0, 0, 0, 0),
-        new Scene("peaks", "Misty peaks", "Carlos Perez Couto", "CC BY-SA 3.0", 112, false, 0, 0, 0, 0),
-        new Scene("milkyway", "Milky Way", "EduardoMSNeves", "CC BY-SA 4.0", 280, true, 360, 459, 1200, 104),
-        new Scene("lighthouse", "Lighthouse at night", "Antoine Lamielle", "CC BY-SA 4.0", 112, true, 0, 0, 0, 0),
+        new Scene("clouds", "Sea of clouds", "Dmytro Balkhovitin", "CC BY-SA 4.0", 236, false, 645, 426, 278, 79),
+        new Scene("castle", "Eilean Donan Castle", "Diliff", "CC BY-SA 3.0", 146, false, 916, 322, 245, 93),
+        new Scene("peaks", "Misty peaks", "Carlos Perez Couto", "CC BY-SA 3.0", 211, false, 1130, 385, 138, 95),
+        new Scene("milkyway", "Milky Way", "EduardoMSNeves", "CC BY-SA 4.0", 300, true, 421, 449, 386, 120),
+        new Scene("lighthouse", "Lighthouse at night", "Antoine Lamielle", "CC BY-SA 4.0", 150, true, 0, 0, 0, 0),
     };
 
     private Scenes() {}
@@ -81,7 +82,7 @@ final class Scenes {
 
     /** What a choice is called in Settings. */
     static String label(String choice) {
-        if (AUTO.equals(choice)) return Ui.tr("Automatic");
+        if (AUTO.equals(choice)) return Ui.tr("Slideshow");
         if (CLASSIC.equals(choice)) return Ui.tr("Classic colours");
         Scene s = byId(choice);
         return s == null ? "" : s.label();
@@ -133,14 +134,33 @@ final class Scenes {
 
     private static final java.util.Map<String, Bitmap> THUMBS = new java.util.HashMap<>();
 
-    /** The preview of a photo, kept while the process lives (five photos at 480×270: about 2.6 MB). */
+    private static final java.util.Map<String, Bitmap> FRONTS = new java.util.HashMap<>();
+
+    /**
+     * The preview of a photo, kept while the process lives (five photos at 480×270: about 2.6 MB), with its front
+     * (four small cut-outs, about 0.4 MB together) so the previews show the clock behind it as the home screen does.
+     */
     static synchronized Bitmap cachedThumb(Context c, Scene s) {
         Bitmap b = THUMBS.get(s.id);
         if (b == null || b.isRecycled()) {
             b = thumb(c, s);
             if (b != null) THUMBS.put(s.id, b);
         }
+        Bitmap f = FRONTS.get(s.id);
+        if (s.hasFront() && (f == null || f.isRecycled())) {
+            try {
+                FRONTS.put(s.id, decode(c, "scenes/" + s.id + "-front.webp", 1));
+            } catch (IOException | RuntimeException e) {
+                FRONTS.remove(s.id);
+            }
+        }
         return b;
+    }
+
+    /** The front for a preview if it is already decoded (drawing never decodes), else null. */
+    static synchronized Bitmap peekFront(Scene s) {
+        Bitmap b = s == null ? null : FRONTS.get(s.id);
+        return b == null || b.isRecycled() ? null : b;
     }
 
     /** The preview if it is already decoded (drawing never decodes), else null. */

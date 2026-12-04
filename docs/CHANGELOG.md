@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.4.3
+
+The clock now sits properly behind the landscapes, and the photo that changes by itself is called a slideshow. Android
+is v1.4.3 (versionCode 10); webOS and Tizen are 1.1.1. Android was built, covered by the regression suite and checked
+on a Mi Stick (Android TV 9) with all five photos; the LG and Samsung apps were checked in the desktop regression
+suite only.
+
+- **The clock behind the landscape:** on four photos the rocks, Eilean Donan Castle or the peak are cut out along
+  their outline and drawn over the clock, which is placed so they cover about a third of the digits' height. Before,
+  only two photos had a cut-out, a thin strip that barely met the digits, and on the castle photo the digits covered
+  the tower. The lighthouse photo has nothing in front, so its clock stays in the open sky.
+- **Previews match:** the photo choices in Settings and the setup guide's preview show the clock behind the same
+  cut-outs.
+- **Slideshow:** the Automatic photo choice is now called Slideshow, and its card shows all five photos as slices
+  instead of just today's one.
+- **LG webOS and Samsung Tizen:** the same clock places, cut-outs and Slideshow name.
+
 ## v1.4.2
 
 Background photos behind the clock, a redesigned Settings on Android, and the LG webOS and Samsung Tizen app brought to

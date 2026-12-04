@@ -948,3 +948,4 @@ body { color: #1D1D1F; }
 .preview i { position: absolute; display: block; }
 .preview .pt { position: absolute; left: 0; width: 384px; text-align: center; font-size: 60px; line-height: 60px; letter-spacing: -0.025em; color: rgba(255, 255, 255, 0.95); white-space: nowrap; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); font-feature-settings: 'tnum'; }
 .preview .pt.left { text-align: left; font-size: 47px; letter-spacing: -0.035em; text-shadow: none; }
+.preview .pf { position: absolute; display: block; }

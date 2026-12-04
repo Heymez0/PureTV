@@ -71,7 +71,7 @@
    "path": "app/assets/scenes/clouds-front.webp",
    "source": "https://commons.wikimedia.org/wiki/File:Crimea,_Ai-Petri,_low_clouds.jpg",
    "author": "Dmytro Balkhovitin",
-   "sha256": "f718b76d6383aa6e477a12ead5f2556e558b3976581979ffe97bce1772b5b310"
+   "sha256": "db70b6cb1899327c5047aa8e7416542eb9e530911f6c8cae88784daedacf4e54"
   },
   {
    "name": "Background photo: Eilean Donan Castle, Scotland - Jan 2011",
@@ -82,12 +82,28 @@
    "sha256": "58f9f64defb78550edfbf156b565924ebd9d11a58a8ecfbc636cb56f2f4373b2"
   },
   {
+   "name": "Background photo: Eilean Donan Castle, Scotland - Jan 2011 (foreground cut-out)",
+   "license": "CC-BY-SA-3.0",
+   "path": "app/assets/scenes/castle-front.webp",
+   "source": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg",
+   "author": "Diliff",
+   "sha256": "28d2143a6c26e1759bee32314098f1b05971d75b50a2e6f3eca04a8d666c6b05"
+  },
+  {
    "name": "Background photo: Amanhecer no Hercules --",
    "license": "CC-BY-SA-3.0",
    "path": "app/assets/scenes/peaks.webp",
    "source": "https://commons.wikimedia.org/wiki/File:Amanhecer_no_Hercules_--.jpg",
    "author": "Carlos Perez Couto",
    "sha256": "6e5aa31ea3e5a94240ec9edaafc061df71e1c2b0fac23739607aeb133bb00553"
+  },
+  {
+   "name": "Background photo: Amanhecer no Hercules -- (foreground cut-out)",
+   "license": "CC-BY-SA-3.0",
+   "path": "app/assets/scenes/peaks-front.webp",
+   "source": "https://commons.wikimedia.org/wiki/File:Amanhecer_no_Hercules_--.jpg",
+   "author": "Carlos Perez Couto",
+   "sha256": "4d591f97057d4ffc8cdd6bf269792830f1b1fac7106f980da6419a8c0e9eee94"
   },
   {
    "name": "Background photo: Pedra Azul Milky Way",
@@ -103,7 +119,7 @@
    "path": "app/assets/scenes/milkyway-front.webp",
    "source": "https://commons.wikimedia.org/wiki/File:Pedra_Azul_Milky_Way.jpg",
    "author": "EduardoMSNeves",
-   "sha256": "7c72dc8c6bf74973d108d10cc0610474a1bc207231632b812bb7a85ea41be56b"
+   "sha256": "54305195854691ddc9891184172f20a6c950f4a197ad35f0968b47a96489a02d"
   },
   {
    "name": "Background photo: 2017-04 Circumpolar trails sunset at La Hague lighthouse",
